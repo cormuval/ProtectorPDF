@@ -8,7 +8,7 @@
 
 #define MyAppName "ProtectorPDF"
 #define MyAppPublisher "Cormuval"
-#define MyAppURL "https://github.com/cormuval/CriptoDocumento"
+#define MyAppURL "https://github.com/cormuval/ProtectorPDF"
 #define MyAppExeName "ProtectorPDF.exe"
 
 [Setup]
@@ -30,6 +30,7 @@ OutputBaseFilename={#MyOutputBaseFilename}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\src\pdf_protector\assets\protectorpdf.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]

@@ -57,6 +57,8 @@ jobs:
             throw "ISCC failed with exit code $LASTEXITCODE"
           }
 
+          Copy-Item -LiteralPath "release/$installerBase.exe" -Destination "release/ProtectorPDF-Setup-win64.exe" -Force
+
           $artifacts = Get-ChildItem -Path release -File | Sort-Object Name
           $hashes = foreach ($file in $artifacts) {
             $hash = (Get-FileHash -Path $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -94,6 +96,7 @@ jobs:
           Set-Content -Path $notesFile -Value $notesLines -Encoding utf8
 
           gh release create $tag `
+            "release/ProtectorPDF-Setup-win64.exe" `
             "release/ProtectorPDF-Setup-$tag-win64.exe" `
             "release/ProtectorPDF-$tag-win64.zip" `
             "release/SHA256SUMS.txt" `

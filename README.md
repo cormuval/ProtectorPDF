@@ -1,26 +1,34 @@
 # ProtectorPDF
 
-ProtectorPDF es una aplicación de escritorio para Windows que combina uno o más PDF en el orden elegido y guarda un nuevo documento protegido con contraseña y cifrado AES-256. Los archivos originales no se modifican.
+ProtectorPDF es una aplicación de escritorio para Windows (64 bits) que combina uno o más PDF en el orden elegido y guarda un nuevo documento protegido con contraseña y cifrado AES-256. Los archivos originales no se modifican, no requiere permisos de administrador ni conexión a internet, y no envía documentos, contraseñas ni telemetría.
 
-## Descarga e instalación (Windows 64 bits)
+- **[Descargar instalador para Windows (descarga directa)](https://github.com/cormuval/ProtectorPDF/releases/latest/download/ProtectorPDF-Setup-win64.exe)** — recomendado, sin permisos de administrador, no requiere cuenta de GitHub.
+- **[Cómo instalar y usar (paso a paso)](#cómo-instalar-y-usar)**
+- **[Ver todas las descargas (versión portable ZIP y SHA256SUMS.txt)](https://github.com/cormuval/ProtectorPDF/releases/latest)**
 
-Descarga la última versión publicada desde [**GitHub Releases**](https://github.com/cormuval/CriptoDocumento/releases/latest) (no requiere cuenta de GitHub):
+## Cómo instalar y usar
 
-- **Instalador (recomendado, sin permisos de administrador):** descarga `ProtectorPDF-Setup-vX.Y.Z-win64.exe` y ejecútalo. Instala la aplicación en tu usuario y crea el acceso directo en el Menú Inicio.
-- **Versión portable (ZIP):** descarga `ProtectorPDF-vX.Y.Z-win64.zip`, descomprime la carpeta `ProtectorPDF` completa en una ubicación local y ejecuta `ProtectorPDF.exe`. No muevas solamente el `.exe`: necesita los archivos de la subcarpeta `_internal`.
+### Paso 1: Descargar e instalar
 
-> **Aviso de Windows SmartScreen:** Esta versión no cuenta con firma digital de código. Si Windows muestra *"Windows protegió su PC"*, haz clic en **Más información** y luego en **Ejecutar de todas formas**. Puedes comprobar la integridad del archivo descargado comparándolo con `SHA256SUMS.txt` del mismo release.
+1. Haz clic en **[Descargar instalador para Windows](https://github.com/cormuval/ProtectorPDF/releases/latest/download/ProtectorPDF-Setup-win64.exe)**.
+2. Abre el archivo `ProtectorPDF-Setup-win64.exe` desde tu carpeta **Descargas**.
+3. **Si Windows muestra el aviso azul de SmartScreen** (*"Windows protegió su PC"*):
+   - Haz clic en **Más información**.
+   - Luego haz clic en **Ejecutar de todas formas**.
+   *(Esta versión no cuenta con firma digital de código; puedes verificar su integridad con `SHA256SUMS.txt` en [GitHub Releases](https://github.com/cormuval/ProtectorPDF/releases/latest)).*
+4. Sigue el asistente en español (**Siguiente → Instalar → Finalizar**). No pedirá clave de administrador; instala la aplicación en tu usuario y crea el acceso directo **ProtectorPDF** en el Menú Inicio.
 
-No se requiere Python ni conexión de red durante la ejecución. La aplicación no envía documentos, contraseñas ni telemetría.
+> **¿Prefieres no instalar nada?** Descarga la versión portable `ProtectorPDF-vX.Y.Z-win64.zip` desde [GitHub Releases](https://github.com/cormuval/ProtectorPDF/releases/latest), descomprime la carpeta `ProtectorPDF` completa y ejecuta `ProtectorPDF.exe` (sin mover el `.exe` fuera de la carpeta).
 
-## Uso
+### Paso 2: Proteger tus documentos PDF
 
-1. Pulse **Agregar PDF** y seleccione archivos PDF sin contraseña. Los archivos dañados o ya protegidos se rechazan.
-2. Revise el orden visible. Use **Subir**, **Bajar** o **Quitar**; ese orden será el del resultado.
-3. Escriba y confirme la contraseña de apertura. Puede usar espacios y caracteres Unicode compatibles con qpdf. La contraseña no se recorta ni normaliza.
-4. Active, si corresponde, los permisos orientativos de impresión, copia y edición.
-5. Pulse **Crear PDF protegido**, elija un destino con extensión `.pdf` y confirme cualquier reemplazo solicitado.
-6. Espere la verificación final. Puede cancelar el proceso; una cancelación o error no publica una salida parcial.
+1. Abre **ProtectorPDF** desde el Menú Inicio (o desde el acceso directo en el Escritorio).
+2. Pulsa **Agregar PDF** y selecciona uno o más archivos PDF sin contraseña. Los archivos dañados o ya protegidos se rechazan.
+3. Revisa el orden visible. Usa **Subir**, **Bajar** o **Quitar**; ese orden será el del resultado.
+4. Escribe y confirma la contraseña de apertura. Puedes usar espacios y caracteres Unicode compatibles con qpdf. La contraseña no se recorta ni normaliza.
+5. Activa, si corresponde, los permisos orientativos de impresión, copia y edición.
+6. Pulsa **Crear PDF protegido**, elige un destino con extensión `.pdf` y confirma cualquier reemplazo solicitado.
+7. Espera la verificación final. Puedes cancelar el proceso; una cancelación o error no publica una salida parcial.
 
 La aplicación procesa los orígenes en memoria y escribe primero un archivo temporal ya cifrado. Solo publica el destino después de comprobar que se abre con la contraseña elegida y que usa AES-256 revisión 6.
 

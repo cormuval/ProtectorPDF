@@ -57,11 +57,16 @@ if not pikepdf_libs.is_dir():
 for library in sorted(pikepdf_libs.glob("*.dll")):
     pikepdf_binaries.append((str(library), "pikepdf.libs"))
 
+app_icon = source_root / "pdf_protector" / "assets" / "protectorpdf.ico"
+
 analysis = Analysis(
     [str(source_root / "pdf_protector" / "__main__.py")],
     pathex=[str(source_root)],
     binaries=pikepdf_binaries,
-    datas=pikepdf_datas,
+    datas=[
+        *pikepdf_datas,
+        (str(app_icon), "pdf_protector/assets"),
+    ],
     hiddenimports=[
         *pikepdf_hiddenimports,
         "PySide6.QtCore",
@@ -109,6 +114,7 @@ executable = EXE(
     upx=False,
     console=False,
     disable_windowed_traceback=True,
+    icon=str(app_icon),
 )
 
 distribution = COLLECT(

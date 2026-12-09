@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from PySide6.QtCore import QDir, QProcess, QStandardPaths, QThread, Qt, QTimer, QUrl, Signal, Slot
-from PySide6.QtGui import QCloseEvent, QDesktopServices, QFont, QStandardItem, QStandardItemModel
+from PySide6.QtGui import QCloseEvent, QDesktopServices, QFont, QIcon, QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -664,11 +664,29 @@ class MainWindow(QMainWindow):
         event.accept()
 
 
+def _load_app_icon() -> QIcon | None:
+    candidates = [
+        Path(__file__).resolve().parent / "assets" / "protectorpdf.ico",
+    ]
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.insert(0, Path(meipass) / "pdf_protector" / "assets" / "protectorpdf.ico")
+    for candidate in candidates:
+        if candidate.is_file():
+            icon = QIcon(str(candidate))
+            if not icon.isNull():
+                return icon
+    return None
+
+
 def main() -> int:
     """Start the desktop application and return Qt's process exit code."""
     application = QApplication.instance()
     if application is None:
         application = QApplication(sys.argv)
+    icon = _load_app_icon()
+    if icon is not None:
+        application.setWindowIcon(icon)
     window = MainWindow()
     window.show()
     return application.exec()
