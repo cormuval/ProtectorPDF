@@ -72,6 +72,7 @@ def test_packaged_distribution_bundles_runtime_license_texts_and_source_info() -
         "GNU-LGPL-3.0.txt",
         "Pillow-13.0.0-LICENSE.txt",
         "PyInstaller-6.22.3-COPYING.txt",
+        "Qt-6.12.0-THIRD-PARTY-NOTICES.txt",
         "Qt-PySide6-SOURCE-INFORMATION.txt",
         "lxml-6.1.3-LICENSE.txt",
         "lxml-6.1.3-THIRD-PARTY-LICENSES.txt",
@@ -130,6 +131,7 @@ def test_packaged_smoke_loads_qt_and_pikepdf_and_produces_aes256(
 
     assert completed.returncode == 0, safe_diagnostics
     assert SMOKE_PASSWORD not in combined_output
+    assert (PACKAGED_EXECUTABLE.parent / "LICENSE").is_file()
     assert (PACKAGED_EXECUTABLE.parent / "README.md").is_file()
     assert (PACKAGED_EXECUTABLE.parent / "THIRD_PARTY_LICENSES.md").is_file()
 

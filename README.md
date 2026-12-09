@@ -2,11 +2,14 @@
 
 ProtectorPDF es una aplicación de escritorio para Windows que combina uno o más PDF en el orden elegido y guarda un nuevo documento protegido con contraseña y cifrado AES-256. Los archivos originales no se modifican.
 
-## Ejecutar la aplicación
+## Descarga e instalación (Windows 64 bits)
 
-1. Copie o descomprima la carpeta `ProtectorPDF` completa en una ubicación local.
-2. Ejecute `ProtectorPDF.exe`. No mueva solamente el `.exe`: necesita los archivos de la subcarpeta `_internal`.
-3. Si Windows muestra una advertencia por editor desconocido, verifique que el archivo provenga del canal interno autorizado. Esta versión no está firmada y no incluye instalador.
+Descarga la última versión publicada desde [**GitHub Releases**](https://github.com/cormuval/CriptoDocumento/releases/latest) (no requiere cuenta de GitHub):
+
+- **Instalador (recomendado, sin permisos de administrador):** descarga `ProtectorPDF-Setup-vX.Y.Z-win64.exe` y ejecútalo. Instala la aplicación en tu usuario y crea el acceso directo en el Menú Inicio.
+- **Versión portable (ZIP):** descarga `ProtectorPDF-vX.Y.Z-win64.zip`, descomprime la carpeta `ProtectorPDF` completa en una ubicación local y ejecuta `ProtectorPDF.exe`. No muevas solamente el `.exe`: necesita los archivos de la subcarpeta `_internal`.
+
+> **Aviso de Windows SmartScreen:** Esta versión no cuenta con firma digital de código. Si Windows muestra *"Windows protegió su PC"*, haz clic en **Más información** y luego en **Ejecutar de todas formas**. Puedes comprobar la integridad del archivo descargado comparándolo con `SHA256SUMS.txt` del mismo release.
 
 No se requiere Python ni conexión de red durante la ejecución. La aplicación no envía documentos, contraseñas ni telemetría.
 
@@ -42,7 +45,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
 
 El script recrea `.venv-build`, instala únicamente `requirements.lock` con verificación de hashes, ejecuta las pruebas, construye con PyInstaller y ejecuta el smoke test del paquete. El resultado es la carpeta `dist/ProtectorPDF`, cuyo punto de entrada es `dist/ProtectorPDF/ProtectorPDF.exe`.
 
-El workflow de GitHub Actions ejecuta el mismo script en Windows y sube esa carpeta como artefacto. No crea releases, instaladores ni firmas.
+El workflow `windows-build.yml` ejecuta el mismo script en cada push/PR y sube `dist/ProtectorPDF` como artefacto. Para publicar una versión descargable en **GitHub Releases** (instalador sin permisos de administrador, ZIP portable y `SHA256SUMS.txt`), basta con crear y subir un tag con formato `vX.Y.Z`:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+El workflow `release.yml` compila, verifica las pruebas y publica automáticamente el release.
 
 ## Validación de distribución
 

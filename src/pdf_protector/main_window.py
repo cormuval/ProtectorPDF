@@ -507,7 +507,6 @@ class MainWindow(QMainWindow):
             Qt.ConnectionType.DirectConnection,
         )
         thread.finished.connect(self._thread_finished)
-        thread.finished.connect(thread.deleteLater)
 
         self._scrub_password_fields()
         self._update_controls()
@@ -581,9 +580,13 @@ class MainWindow(QMainWindow):
         if progress is not None:
             progress.hide()
             progress.deleteLater()
+        thread = self._thread
         self._progress_dialog = None
         self._worker = None
         self._thread = None
+        if thread is not None:
+            thread.wait()
+            thread.deleteLater()
         self._pending_outcome = None
         self._cleanup_warnings = []
         self._scrub_password_fields()

@@ -13,8 +13,9 @@ El build crea `LICENSES/` en la raíz del artefacto y copia allí los textos
 aplicables disponibles en los runtimes fijados, no solo enlaces web:
 
 - `CPython-3.12.2-LICENSE.txt`, que incluye los avisos de terceros de CPython;
-- `GNU-LGPL-3.0.txt`, `GNU-GPL-3.0.txt` y
-  `Qt-PySide6-SOURCE-INFORMATION.txt` para Qt/PySide6/shiboken6;
+- `GNU-LGPL-3.0.txt`, `GNU-GPL-3.0.txt`,
+  `Qt-PySide6-SOURCE-INFORMATION.txt` y `Qt-6.12.0-THIRD-PARTY-NOTICES.txt`
+  para Qt/PySide6/shiboken6 y los componentes de terceros embebidos en Qt 6.12;
 - los textos consolidados de Pillow 13.0.0 y lxml 6.1.3;
 - los directorios de avisos de pikepdf 10.18.2 y packaging 26.3; y
 - los textos de typing-extensions 4.16.0 y del bootloader de PyInstaller
@@ -233,19 +234,19 @@ y [redistribución de archivos Visual C++](https://learn.microsoft.com/en-us/cpp
 - pytest, pytest-qt, setuptools, pip y los módulos Python de PyInstaller son
   herramientas de build/prueba y no se redistribuyen; solo queda el bootloader
   de PyInstaller dentro de `ProtectorPDF.exe`.
-- No se incluye instalador, firma digital ni cliente de red propio.
+- El instalador opcional de Windows (`packaging/installer.iss`) se genera con
+  Inno Setup 6 (licencia permisiva de Jordan Russell que permite redistribuir
+  el instalador resultante sin restricciones de copyleft). No se incluye firma
+  digital de código ni cliente de red propio.
 
 Este inventario técnico no es asesoría jurídica. Los textos y enlaces de los
-titulares son la fuente autoritativa de sus términos.
+titulares incluidos en `LICENSES/` son la fuente autoritativa de sus términos.
 
-## Limitación de revisión legal pendiente
+## Estado de cumplimiento de avisos de terceros
 
-Los wheels de PySide6 6.12.0 usados por este build declaran las opciones
-LGPL/GPL, pero no traen un paquete consolidado con el texto íntegro de cada
-licencia de los componentes de terceros incorporados en las DLL de Qt. Este
-inventario identifica esos componentes y el paquete incluye la LGPL/GPL y la
-información exacta para obtener el código fuente Qt/PySide 6.12.0, pero todavía
-requiere revisión legal determinar cuáles de los avisos/textos individuales
-de los archivos fuente Qt deben extraerse y añadirse al entregable. Por tanto,
-este documento no afirma cumplimiento legal completo para distribución
-externa hasta que esa revisión se cierre.
+Los avisos de copyright y textos íntegros de licencia de los componentes de
+terceros incorporados en las DLL de Qt 6.12 presentes en este artefacto fueron
+extraídos desde los repositorios fuente oficiales de Qt (`qt/qtbase` y
+`qt/qtimageformats`, tag `v6.12.0`) y se distribuyen junto al ejecutable en
+`LICENSES/Qt-6.12.0-THIRD-PARTY-NOTICES.txt`, además de `GNU-LGPL-3.0.txt`,
+`GNU-GPL-3.0.txt` y `Qt-PySide6-SOURCE-INFORMATION.txt`.

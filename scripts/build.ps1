@@ -100,6 +100,7 @@ try {
     }
     Write-Host "==> Add user documentation and license materials to distribution"
     $distributionDirectory = Split-Path -Parent $packagedExecutable
+    Copy-Item -LiteralPath (Join-Path $projectRoot "LICENSE") -Destination $distributionDirectory -Force
     Copy-Item -LiteralPath (Join-Path $projectRoot "README.md") -Destination $distributionDirectory -Force
     Copy-Item -LiteralPath (Join-Path $projectRoot "THIRD_PARTY_LICENSES.md") -Destination $distributionDirectory -Force
 
@@ -118,6 +119,9 @@ try {
     Copy-RequiredFile `
         (Join-Path $licenseMaterials "Qt-PySide6-SOURCE-INFORMATION.txt") `
         (Join-Path $licenseDirectory "Qt-PySide6-SOURCE-INFORMATION.txt")
+    Copy-RequiredFile `
+        (Join-Path $licenseMaterials "Qt-6.12.0-THIRD-PARTY-NOTICES.txt") `
+        (Join-Path $licenseDirectory "Qt-6.12.0-THIRD-PARTY-NOTICES.txt")
 
     $pythonBasePrefix = (& $buildPython -c "import sys; print(sys.base_prefix)").Trim()
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($pythonBasePrefix)) {
