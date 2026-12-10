@@ -3,7 +3,7 @@
 ProtectorPDF es una aplicación de escritorio para Windows (64 bits) que combina uno o más PDF en el orden elegido y guarda un nuevo documento protegido con contraseña y cifrado AES-256. Los archivos originales no se modifican, no requiere permisos de administrador ni conexión a internet, y no envía documentos, contraseñas ni telemetría.
 
 - **[Descargar instalador para Windows (descarga directa)](https://github.com/cormuval/ProtectorPDF/releases/latest/download/ProtectorPDF-Setup-win64.exe)** — recomendado, sin permisos de administrador, no requiere cuenta de GitHub.
-- **[Cómo instalar y usar (paso a paso)](#cómo-instalar-y-usar)**
+- **[Manual de usuario completo (con capturas paso a paso)](docs/MANUAL_USUARIO.md)**
 - **[Ver todas las descargas (versión portable ZIP y SHA256SUMS.txt)](https://github.com/cormuval/ProtectorPDF/releases/latest)**
 
 ## Cómo instalar y usar
