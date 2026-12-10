@@ -32,6 +32,16 @@ git push origin v0.1.0
 
 El workflow `release.yml` compila, verifica las pruebas y publica automáticamente el release.
 
+### Cuándo publicar una nueva versión
+
+- **Publicar un nuevo release** cuando existan cambios que afecten el binario o los archivos empaquetados para los usuarios:
+  - **Parche (`v0.1.0` → `v0.1.1`):** corrección de errores, actualización de dependencias o ajustes de licencias/avisos incluidos en el entregable.
+  - **Versión menor (`v0.1.0` → `v0.2.0`):** mejoras visibles en la interfaz, íconos o nuevas opciones de uso.
+  - **Versión mayor (`v1.0.0`):** hito de versión estable consolidada o cambios mayores de comportamiento.
+- **No es necesario publicar un release** cuando solo se actualiza documentación del repositorio (`README.md`, `docs/MANUAL_USUARIO.md`, `docs/DOCUMENTACION_TECNICA.md`), ya que esos cambios quedan visibles de inmediato en GitHub sin requerir reinstalación.
+
+> Antes de etiquetar una versión, confirmar que el último run de `Windows build` (`windows-build.yml`) en `main` haya terminado en verde.
+
 ## Validación de distribución
 
 ### Evidencia local automatizada
